@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
