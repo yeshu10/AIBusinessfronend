@@ -20,4 +20,6 @@ export interface RequestOptions {
   headers?: Record<string, string>;
   timeoutMs?: number;
   signal?: AbortSignal;
+  skipAuth?: boolean;
+  skipAuthRefresh?: boolean;
 }

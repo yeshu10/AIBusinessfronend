@@ -1,16 +1,16 @@
 # Ask Your Business - Frontend
 
-React + TypeScript + Vite + Tailwind CSS frontend for **Ask Your Business** (Phase 1 foundation).
+React + TypeScript + Vite + Tailwind CSS frontend for **Ask Your Business**.
 
 ## Structure
 
 - `src/assets/` — Static assets
-- `src/components/` — Reusable UI components
-- `src/context/` — Application-wide React context (error handling)
+- `src/components/` — Reusable UI components, `ProtectedRoute`, `PublicOnlyRoute`, `RoleBadge`
+- `src/context/` — `AuthContext` (JWT + automatic refresh token rotation + active organization) and `AppErrorContext`
 - `src/hooks/` — Custom React hooks
-- `src/layouts/` — Page layout components
-- `src/pages/` — Top-level pages
-- `src/services/` — Reusable API client and service modules
+- `src/layouts/` — `AuthLayout` and `DashboardLayout`
+- `src/pages/` — `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `DashboardPage`, `ProfilePage`, `OrganizationSettingsPage`
+- `src/services/` — Reusable `ApiClient` (auto Bearer injection & 401 refresh retry) and typed API services
 - `src/types/` — Shared TypeScript interfaces
 - `src/utils/` — Environment, error normalization, and formatting helpers
 
@@ -22,7 +22,12 @@ npm install
 npm run dev
 ```
 
-Runs by default at `http://localhost:5173` and connects to the backend API at `VITE_API_BASE_URL` (`http://localhost:8000/api/v1`).
+Runs at `http://localhost:5173` and connects to `VITE_API_BASE_URL` (`http://localhost:8000/api/v1`).
+
+## Routes
+
+- Public (redirects to `/dashboard` when signed in): `/login`, `/register`, `/forgot-password`
+- Protected (requires authenticated session): `/dashboard`, `/organizations`, `/profile`
 
 ## Scripts
 

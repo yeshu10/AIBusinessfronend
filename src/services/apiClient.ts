@@ -21,13 +21,24 @@ function isApiSuccessResponse<T>(payload: unknown): payload is ApiSuccessRespons
   );
 }
 
+export interface ApiAuthHooks {
+  getAccessToken: () => string | null;
+  refreshAccessToken: () => Promise<string | null>;
+}
+
 export class ApiClient {
   private readonly baseUrl: string;
   private readonly defaultTimeoutMs: number;
+  private authHooks: ApiAuthHooks | null = null;
+  private inflightRefresh: Promise<string | null> | null = null;
 
   constructor(baseUrl: string = env.apiBaseUrl, defaultTimeoutMs: number = env.apiTimeoutMs) {
     this.baseUrl = baseUrl.replace(/\/+$/, "");
     this.defaultTimeoutMs = defaultTimeoutMs;
+  }
+
+  configureAuth(hooks: ApiAuthHooks | null): void {
+    this.authHooks = hooks;
   }
 
   async get<T>(path: string, options?: RequestOptions): Promise<T> {
@@ -50,11 +61,24 @@ export class ApiClient {
     return this.request<T>("DELETE", path, undefined, options);
   }
 
+  private async getRefreshedToken(): Promise<string | null> {
+    if (!this.authHooks) {
+      return null;
+    }
+    if (!this.inflightRefresh) {
+      this.inflightRefresh = this.authHooks.refreshAccessToken().finally(() => {
+        this.inflightRefresh = null;
+      });
+    }
+    return this.inflightRefresh;
+  }
+
   private async request<T>(
     method: string,
     path: string,
     body?: unknown,
     options?: RequestOptions,
+    hasRetried: boolean = false,
   ): Promise<T> {
     const normalizedPath = path.startsWith("/") ? path : `/${path}`;
     const url = `${this.baseUrl}${normalizedPath}`;
@@ -66,17 +90,33 @@ export class ApiClient {
     const onExternalAbort = () => controller.abort();
     options?.signal?.addEventListener("abort", onExternalAbort, { once: true });
 
+    const accessToken = !options?.skipAuth ? this.authHooks?.getAccessToken() : null;
+
     try {
       const response = await fetch(url, {
         method,
         headers: {
           Accept: "application/json",
           ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
           ...options?.headers,
         },
         body: body !== undefined ? JSON.stringify(body) : undefined,
         signal: controller.signal,
       });
+
+      if (
+        response.status === 401 &&
+        !hasRetried &&
+        !options?.skipAuth &&
+        !options?.skipAuthRefresh &&
+        this.authHooks
+      ) {
+        const refreshedToken = await this.getRefreshedToken();
+        if (refreshedToken) {
+          return this.request<T>(method, path, body, options, true);
+        }
+      }
 
       const contentType = response.headers.get("content-type") ?? "";
       const payload: unknown = contentType.includes("application/json")
