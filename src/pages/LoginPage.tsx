@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Button, Input } from "../components";
 import { useAppError, useAuth } from "../context";
 import { AuthLayout } from "../layouts";
 
@@ -42,10 +43,10 @@ export function LoginPage() {
     >
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         <div>
-          <label htmlFor="login-email" className="block text-xs font-medium text-slate-700">
+          <label htmlFor="login-email" className="block text-xs font-medium text-[#0F172A]">
             Email Address
           </label>
-          <input
+          <Input
             id="login-email"
             type="email"
             required
@@ -53,23 +54,23 @@ export function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+            className="mt-1.5"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between">
-            <label htmlFor="login-password" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="login-password" className="block text-xs font-medium text-[#0F172A]">
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-500"
+              className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8]"
             >
               Forgot password?
             </Link>
           </div>
-          <input
+          <Input
             id="login-password"
             type="password"
             required
@@ -77,22 +78,18 @@ export function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
-            className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+            className="mt-1.5"
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <Button type="submit" size="md" disabled={submitting} className="w-full">
           {submitting ? "Signing in..." : "Sign in"}
-        </button>
+        </Button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-slate-500">
+      <p className="mt-5 text-center text-xs text-[#64748B]">
         Don&apos;t have an account?{" "}
-        <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500">
+        <Link to="/register" className="font-medium text-[#2563EB] hover:text-[#1D4ED8]">
           Create an account
         </Link>
       </p>

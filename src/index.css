@@ -1,7 +1,55 @@
 @import "tailwindcss";
 
+:root {
+  /* Core Enterprise Brand Palette */
+  --ayb-navy: #172554;
+  --ayb-navy-hover: #1e3a8a;
+  --ayb-blue: #2563eb;
+  --ayb-blue-hover: #1d4ed8;
+  --ayb-sky: #38bdf8;
+
+  /* Surfaces & Text */
+  --ayb-bg: #f8fafc;
+  --ayb-card: #ffffff;
+  --ayb-surface-subtle: #f1f5f9;
+  --ayb-text: #0f172a;
+  --ayb-text-secondary: #64748b;
+  --ayb-border: #e2e8f0;
+
+  /* Semantic Status Colors */
+  --ayb-success: #16a34a;
+  --ayb-warning: #f59e0b;
+  --ayb-error: #dc2626;
+  --ayb-info: #0ea5e9;
+
+  /* Radii & Shadows */
+  --ayb-radius-control: 0.5rem;
+  --ayb-radius-card: 0.75rem;
+  --ayb-shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --ayb-shadow-elevated: 0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -4px rgb(15 23 42 / 0.04);
+}
+
+@theme {
+  --color-navy-950: #172554;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-sky-400: #38bdf8;
+  --color-surface-canvas: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-ink-900: #0f172a;
+  --color-ink-500: #64748b;
+  --color-line-200: #e2e8f0;
+  --color-status-success: #16a34a;
+  --color-status-warning: #f59e0b;
+  --color-status-error: #dc2626;
+  --color-status-info: #0ea5e9;
+}
+
 @layer base {
+  html,
   body {
+    background-color: var(--ayb-bg);
+    color: var(--ayb-text);
     font-family:
       "Inter",
       ui-sans-serif,
@@ -12,8 +60,20 @@
       Roboto,
       sans-serif;
   }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.ayb-card {
+  background-color: var(--ayb-card);
+  border: 1px solid var(--ayb-border);
+  border-radius: var(--ayb-radius-card);
+  box-shadow: var(--ayb-shadow-card);
 }

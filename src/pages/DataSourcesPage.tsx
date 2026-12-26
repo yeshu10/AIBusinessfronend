@@ -13,10 +13,10 @@ import { biPreviewService } from "../services";
 import type { DataSourceItem, DataSourceStatus } from "../types";
 
 const STATUS_BADGE: Record<DataSourceStatus, string> = {
-  Connected: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  Syncing: "bg-sky-50 text-sky-700 ring-sky-200",
-  Available: "bg-slate-100 text-slate-700 ring-slate-200",
-  Error: "bg-rose-50 text-rose-700 ring-rose-200",
+  Connected: "bg-[#F0FDF4] text-[#16A34A] ring-[#BBF7D0]",
+  Syncing: "bg-[#F0F9FF] text-[#0EA5E9] ring-[#BAE6FD]",
+  Available: "bg-[#F1F5F9] text-[#64748B] ring-[#E2E8F0]",
+  Error: "bg-[#FEF2F2] text-[#DC2626] ring-[#FECACA]",
 };
 
 export function DataSourcesPage() {
@@ -65,7 +65,7 @@ export function DataSourcesPage() {
           actions={
             <Link
               to="/upload"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-medium text-white shadow-2xs hover:bg-[#1D4ED8]"
             >
               <UploadIcon className="h-3.5 w-3.5" />
               Upload Files
@@ -74,20 +74,20 @@ export function DataSourcesPage() {
         />
 
         {notice && (
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs text-indigo-900">
+          <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-xs text-[#172554]">
             {notice}
           </div>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative min-w-[240px] flex-1 max-w-sm">
-            <SearchIcon className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search connectors..."
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#2563EB] focus:outline-none"
             />
           </div>
 
@@ -99,8 +99,8 @@ export function DataSourcesPage() {
                 onClick={() => setCategory(cat)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   category === cat
-                    ? "bg-slate-900 text-white"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "bg-[#172554] text-white"
+                    : "border border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
                 }`}
               >
                 {cat}
@@ -124,7 +124,7 @@ export function DataSourcesPage() {
                   setSearch("");
                   setCategory("All");
                 }}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
               >
                 Reset filters
               </button>
@@ -135,13 +135,13 @@ export function DataSourcesPage() {
             {filtered.map((source) => (
               <div
                 key={source.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs"
+                className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-xs font-medium text-slate-400">{source.provider}</div>
-                      <h3 className="mt-0.5 text-sm font-semibold text-slate-900">{source.name}</h3>
+                      <div className="text-xs font-medium text-[#64748B]">{source.provider}</div>
+                      <h3 className="mt-0.5 text-sm font-semibold text-[#0F172A]">{source.name}</h3>
                     </div>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ${STATUS_BADGE[source.status]}`}
@@ -149,13 +149,13 @@ export function DataSourcesPage() {
                       {source.status}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#64748B]">
                     {source.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
-                  <div className="text-slate-500">
+                <div className="mt-5 flex items-center justify-between border-t border-[#E2E8F0] pt-3.5 text-xs">
+                  <div className="text-[#64748B]">
                     {source.recordsCount}
                     {source.lastSyncedAt ? ` · ${source.lastSyncedAt}` : ""}
                   </div>
@@ -167,16 +167,16 @@ export function DataSourcesPage() {
                           `Connector setup for ${source.name} will be enabled when backend connector APIs are added.`,
                         )
                       }
-                      className="font-medium text-indigo-600 hover:text-indigo-500"
+                      className="font-medium text-[#2563EB] hover:text-[#1D4ED8]"
                     >
                       Configure &rarr;
                     </button>
                   ) : source.category === "Files" ? (
-                    <Link to="/upload" className="font-medium text-indigo-600 hover:text-indigo-500">
+                    <Link to="/upload" className="font-medium text-[#2563EB] hover:text-[#1D4ED8]">
                       Upload &rarr;
                     </Link>
                   ) : (
-                    <span className="text-slate-400">Active</span>
+                    <span className="text-[#64748B]">Active</span>
                   )}
                 </div>
               </div>

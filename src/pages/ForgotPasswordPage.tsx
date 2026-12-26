@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { Button, Input } from "../components";
 import { useAppError } from "../context";
 import { AuthLayout } from "../layouts";
 import { authService } from "../services";
@@ -49,16 +50,16 @@ export function ForgotPasswordPage() {
       subtitle="Password recovery requires configured email delivery."
     >
       {emailEnabled === null ? (
-        <div className="py-4 text-center text-sm text-slate-500">
+        <div className="py-4 text-center text-sm text-[#64748B]">
           Checking email infrastructure status...
         </div>
       ) : !emailEnabled ? (
         <div className="space-y-4">
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-sm text-[#0F172A]">
             Email delivery is not configured on this server (<code>EMAIL_ENABLED=false</code>).
             Password reset links cannot be sent until SMTP credentials are configured.
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#64748B]">
             If you already know your current password, you can sign in and update your password from
             the User Profile page.
           </p>
@@ -66,37 +67,33 @@ export function ForgotPasswordPage() {
       ) : (
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           {submittedMessage && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+            <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-sm text-[#16A34A]">
               {submittedMessage}
             </div>
           )}
           <div>
-            <label htmlFor="forgot-email" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="forgot-email" className="block text-xs font-medium text-[#0F172A]">
               Email Address
             </label>
-            <input
+            <Input
               id="forgot-email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+              className="mt-1.5"
             />
           </div>
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
-          >
+          <Button type="submit" size="md" disabled={submitting} className="w-full">
             {submitting ? "Sending..." : "Send reset link"}
-          </button>
+          </Button>
         </form>
       )}
 
-      <p className="mt-5 text-center text-xs text-slate-500">
+      <p className="mt-5 text-center text-xs text-[#64748B]">
         Remembered your password?{" "}
-        <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
+        <Link to="/login" className="font-medium text-[#2563EB] hover:text-[#1D4ED8]">
           Back to sign in
         </Link>
       </p>

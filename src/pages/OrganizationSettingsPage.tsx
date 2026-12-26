@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { PageHeader, RoleBadge } from "../components";
+import { Button, Input, PageHeader, RoleBadge, Select } from "../components";
 import { useAppError, useAuth } from "../context";
 import { DashboardLayout } from "../layouts";
 import { organizationService } from "../services";
@@ -184,7 +184,7 @@ export function OrganizationSettingsPage() {
           actions={
             <Link
               to="/profile"
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               User Profile
             </Link>
@@ -192,42 +192,38 @@ export function OrganizationSettingsPage() {
         />
 
         {statusMessage && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm text-[#16A34A]">
             {statusMessage}
           </div>
         )}
 
-        <section className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
-          <h2 className="text-sm font-semibold text-slate-900">Create Organization</h2>
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+          <h2 className="text-sm font-semibold text-[#0F172A]">Create Organization</h2>
           <form onSubmit={(e) => void handleCreateOrg(e)} className="mt-3 flex flex-wrap gap-3">
-            <input
+            <Input
               type="text"
               required
               minLength={2}
               value={newOrgName}
               onChange={(e) => setNewOrgName(e.target.value)}
               placeholder="New organization name"
-              className="min-w-[240px] flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+              className="min-w-[240px] flex-1"
             />
-            <button
-              type="submit"
-              disabled={creatingOrg}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
-            >
+            <Button type="submit" disabled={creatingOrg}>
               {creatingOrg ? "Creating..." : "Create Organization"}
-            </button>
+            </Button>
           </form>
         </section>
 
         {activeMembership ? (
           <>
-            <section className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-[#0F172A]">
                     General Settings &middot; {activeMembership.organization_name}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-[#64748B]">
                     Slug: {activeMembership.organization_slug}
                   </p>
                 </div>
@@ -235,40 +231,32 @@ export function OrganizationSettingsPage() {
               </div>
 
               <form onSubmit={(e) => void handleUpdateOrg(e)} className="mt-4 flex flex-wrap gap-3">
-                <input
+                <Input
                   type="text"
                   required
                   minLength={2}
                   disabled={!canUpdateOrg}
                   value={editOrgName}
                   onChange={(e) => setEditOrgName(e.target.value)}
-                  className="min-w-[240px] flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                  className="min-w-[240px] flex-1"
                 />
                 {canUpdateOrg && (
-                  <button
-                    type="submit"
-                    disabled={updatingOrg}
-                    className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
-                  >
+                  <Button type="submit" disabled={updatingOrg}>
                     {updatingOrg ? "Saving..." : "Rename Organization"}
-                  </button>
+                  </Button>
                 )}
                 {canDeleteOrg && (
-                  <button
-                    type="button"
-                    onClick={() => void handleDeleteOrg()}
-                    className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-medium text-rose-700 transition hover:bg-rose-100"
-                  >
+                  <Button variant="danger" onClick={() => void handleDeleteOrg()}>
                     Delete Organization
-                  </button>
+                  </Button>
                 )}
               </form>
             </section>
 
-            <section className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">Organization Members</h2>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <h2 className="text-sm font-semibold text-[#0F172A]">Organization Members</h2>
+                <p className="mt-0.5 text-xs text-[#64748B]">
                   Owners have full access; Admins manage members and data; Analysts upload data
                   and access analytics; Viewers are read-only.
                 </p>
@@ -277,41 +265,36 @@ export function OrganizationSettingsPage() {
               {canManageMembers && (
                 <form
                   onSubmit={(e) => void handleAddMember(e)}
-                  className="mt-4 flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                  className="mt-4 flex flex-wrap gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
                 >
-                  <input
+                  <Input
                     type="email"
                     required
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
                     placeholder="Registered user email"
-                    className="min-w-[220px] flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+                    className="min-w-[220px] flex-1"
                   />
-                  <select
+                  <Select
                     aria-label="New member role"
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value as OrganizationRole)}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
                   >
                     {ASSIGNABLE_ROLES.filter((role) => isOwner || role !== "Owner").map((role) => (
                       <option key={role} value={role}>
                         {role}
                       </option>
                     ))}
-                  </select>
-                  <button
-                    type="submit"
-                    disabled={addingMember}
-                    className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
-                  >
+                  </Select>
+                  <Button type="submit" disabled={addingMember}>
                     {addingMember ? "Adding..." : "Add Member"}
-                  </button>
+                  </Button>
                 </form>
               )}
 
               <div className="mt-4 space-y-2">
                 {loadingMembers ? (
-                  <div className="py-4 text-xs text-slate-500">Loading members...</div>
+                  <div className="py-4 text-xs text-[#64748B]">Loading members...</div>
                 ) : (
                   members.map((member) => {
                     const canModifyTarget =
@@ -321,16 +304,16 @@ export function OrganizationSettingsPage() {
                     return (
                       <div
                         key={member.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/40 px-4 py-3"
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3"
                       >
                         <div>
-                          <div className="text-sm font-medium text-slate-900">
+                          <div className="text-sm font-medium text-[#0F172A]">
                             {member.full_name}{" "}
                             {member.user_id === user?.id && (
-                              <span className="text-xs text-slate-400">(You)</span>
+                              <span className="text-xs text-[#64748B]">(You)</span>
                             )}
                           </div>
-                          <div className="text-xs text-slate-500">{member.email}</div>
+                          <div className="text-xs text-[#64748B]">{member.email}</div>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -344,7 +327,7 @@ export function OrganizationSettingsPage() {
                                   e.target.value as OrganizationRole,
                                 )
                               }
-                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none"
+                              className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
                             >
                               {ASSIGNABLE_ROLES.filter((role) => isOwner || role !== "Owner").map(
                                 (role) => (
@@ -362,7 +345,7 @@ export function OrganizationSettingsPage() {
                             <button
                               type="button"
                               onClick={() => void handleRemoveMember(member.user_id)}
-                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                              className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs text-[#64748B] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                             >
                               {member.user_id === user?.id ? "Leave" : "Remove"}
                             </button>
@@ -376,7 +359,7 @@ export function OrganizationSettingsPage() {
             </section>
           </>
         ) : (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#64748B]">
             Create an organization above to manage settings and members.
           </div>
         )}

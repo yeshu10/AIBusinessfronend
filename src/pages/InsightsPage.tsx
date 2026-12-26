@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  CHART_PALETTE,
+  ChartIcon,
   DataSourceBadge,
+  DatabaseIcon,
   DynamicChart,
   EmptyState,
   InlineErrorState,
@@ -10,6 +13,7 @@ import {
   SearchIcon,
   SparklesIcon,
   StatCard,
+  TableIcon,
 } from "../components";
 import { useAppError, useAuth } from "../context";
 import { DashboardLayout } from "../layouts";
@@ -127,20 +131,20 @@ export function InsightsPage() {
                   <button
                     type="button"
                     onClick={() => void handleDownloadReport("markdown")}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50"
+                    className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] shadow-2xs hover:bg-[#F8FAFC]"
                   >
                     Download Report (.md)
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDownloadReport("json")}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50"
+                    className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] shadow-2xs hover:bg-[#F8FAFC]"
                   >
                     Export JSON
                   </button>
                 </>
               )}
-              <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
+              <div className="flex rounded-lg border border-[#E2E8F0] bg-white p-0.5 shadow-2xs">
                 {TIMEFRAMES.map((tf) => (
                   <button
                     key={tf}
@@ -148,8 +152,8 @@ export function InsightsPage() {
                     onClick={() => setTimeframe(tf)}
                     className={`rounded-md px-3 py-1 text-xs font-medium transition ${
                       timeframe === tf
-                        ? "bg-indigo-600 text-white"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-[#2563EB] text-white"
+                        : "text-[#64748B] hover:text-[#0F172A]"
                     }`}
                   >
                     {tf}
@@ -176,13 +180,14 @@ export function InsightsPage() {
               {overview && (
                 <section className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-sm font-semibold text-slate-900">
+                    <h2 className="text-sm font-semibold text-[#0F172A]">
                       Live Organization Telemetry
                     </h2>
                     <DataSourceBadge mode="live_api" label="Live PostgreSQL + Cache Metrics" />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <StatCard
+                      icon={<SparklesIcon className="h-4 w-4" />}
                       metric={{
                         id: "live-queries",
                         label: "Executed AI Queries",
@@ -193,6 +198,7 @@ export function InsightsPage() {
                       }}
                     />
                     <StatCard
+                      icon={<TableIcon className="h-4 w-4" />}
                       metric={{
                         id: "live-datasets",
                         label: "Cataloged Datasets",
@@ -203,6 +209,7 @@ export function InsightsPage() {
                       }}
                     />
                     <StatCard
+                      icon={<DatabaseIcon className="h-4 w-4" />}
                       metric={{
                         id: "live-chunks",
                         label: "RAG Vector Chunks",
@@ -213,6 +220,7 @@ export function InsightsPage() {
                       }}
                     />
                     <StatCard
+                      icon={<ChartIcon className="h-4 w-4" />}
                       metric={{
                         id: "live-routes",
                         label: "Most Used Route",
@@ -272,9 +280,9 @@ export function InsightsPage() {
               </div>
 
               <div className="grid gap-6 lg:grid-cols-2">
-                <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
+                <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
                   <div className="mb-3 flex items-center justify-between">
-                    <h2 className="text-sm font-semibold text-slate-900">
+                    <h2 className="text-sm font-semibold text-[#0F172A]">
                       Revenue Trend ({bundle.timeframe})
                     </h2>
                     <DataSourceBadge mode="ui_preview" label="Preview" />
@@ -286,15 +294,17 @@ export function InsightsPage() {
                       x_axis_key: "label",
                       x_axis_label: "Period",
                       y_axis_label: "Revenue ($k)",
-                      series: [{ data_key: "value", label: "Revenue ($k)", color: "#4f46e5" }],
+                      series: [
+                        { data_key: "value", label: "Revenue ($k)", color: CHART_PALETTE[0] },
+                      ],
                       data: bundle.revenueSeries.map((pt) => ({ label: pt.label, value: pt.value })),
                     }}
                   />
                 </section>
 
-                <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
+                <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
                   <div className="mb-3 flex items-center justify-between">
-                    <h2 className="text-sm font-semibold text-slate-900">
+                    <h2 className="text-sm font-semibold text-[#0F172A]">
                       Revenue by Customer Segment
                     </h2>
                     <DataSourceBadge mode="ui_preview" label="Preview" />
@@ -306,7 +316,9 @@ export function InsightsPage() {
                       x_axis_key: "label",
                       x_axis_label: "Segment",
                       y_axis_label: "Revenue ($k)",
-                      series: [{ data_key: "value", label: "Revenue ($k)", color: "#10b981" }],
+                      series: [
+                        { data_key: "value", label: "Revenue ($k)", color: CHART_PALETTE[1] },
+                      ],
                       data: bundle.categoryBreakdown.map((pt) => ({
                         label: pt.label,
                         value: pt.value,
@@ -318,19 +330,19 @@ export function InsightsPage() {
 
               {/* Live Analytics History & Execution Metadata */}
               {activeOrgId && (
-                <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
+                <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-sm font-semibold text-slate-900">
+                      <h2 className="text-sm font-semibold text-[#0F172A]">
                         Analytics Execution History &amp; Verified Insights
                       </h2>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#64748B]">
                         Audit recent questions, routing decisions, execution latency, and cache hits.
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <div className="relative">
-                        <SearchIcon className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+                        <SearchIcon className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#64748B]" />
                         <input
                           type="search"
                           value={historySearch}
@@ -339,7 +351,7 @@ export function InsightsPage() {
                             setHistorySearch(e.target.value);
                           }}
                           placeholder="Search queries..."
-                          className="rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                          className="rounded-lg border border-[#E2E8F0] bg-white py-1.5 pl-8 pr-3 text-xs text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
                         />
                       </div>
                       <select
@@ -349,7 +361,7 @@ export function InsightsPage() {
                           setHistoryOffset(0);
                           setRouteFilter(e.target.value);
                         }}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+                        className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
                       >
                         <option value="">All Routes</option>
                         <option value="SQL_ONLY">SQL_ONLY</option>
@@ -369,7 +381,7 @@ export function InsightsPage() {
                       action={
                         <Link
                           to="/ask-ai"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1D4ED8]"
                         >
                           <SparklesIcon className="h-3.5 w-3.5" />
                           Open Ask AI
@@ -378,9 +390,9 @@ export function InsightsPage() {
                     />
                   ) : (
                     <>
-                      <div className="overflow-x-auto rounded-lg border border-slate-200">
+                      <div className="overflow-x-auto rounded-lg border border-[#E2E8F0]">
                         <table className="w-full text-left text-xs">
-                          <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+                          <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] uppercase tracking-wider text-[#64748B]">
                             <tr>
                               <th className="px-3 py-2.5 font-medium">Question &amp; Insight</th>
                               <th className="px-3 py-2.5 font-medium">Route</th>
@@ -390,44 +402,44 @@ export function InsightsPage() {
                               <th className="px-3 py-2.5 font-medium">Action</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100">
+                          <tbody className="divide-y divide-[#E2E8F0]">
                             {history.map((item) => (
-                              <tr key={item.id} className="hover:bg-slate-50/70">
+                              <tr key={item.id} className="hover:bg-[#F8FAFC]">
                                 <td className="max-w-md px-3 py-2.5">
-                                  <div className="font-medium text-slate-900">{item.question}</div>
+                                  <div className="font-medium text-[#0F172A]">{item.question}</div>
                                   {item.insight_summary && (
-                                    <div className="mt-0.5 line-clamp-2 text-[11px] text-slate-500">
+                                    <div className="mt-0.5 line-clamp-2 text-[11px] text-[#64748B]">
                                       {item.insight_summary}
                                     </div>
                                   )}
                                 </td>
                                 <td className="px-3 py-2.5">
-                                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                                  <span className="rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-medium text-[#2563EB]">
                                     {item.route}
                                   </span>
-                                  <div className="mt-1 text-[10px] text-slate-400">{item.status}</div>
+                                  <div className="mt-1 text-[10px] text-[#64748B]">{item.status}</div>
                                 </td>
-                                <td className="px-3 py-2.5 text-slate-600 tabular-nums">
+                                <td className="px-3 py-2.5 text-[#0F172A] tabular-nums">
                                   <div>
                                     {item.datasets_used.length > 0
                                       ? item.datasets_used.join(", ")
                                       : "Documents"}
                                   </div>
-                                  <div className="text-[11px] text-slate-400">
+                                  <div className="text-[11px] text-[#64748B]">
                                     {item.row_count} rows &middot; {item.citation_count} citations
                                   </div>
                                 </td>
                                 <td className="px-3 py-2.5 tabular-nums">
-                                  <span className="font-medium text-slate-800">
+                                  <span className="font-medium text-[#0F172A]">
                                     {item.latency_ms} ms
                                   </span>
                                   {item.cache_hit && (
-                                    <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">
+                                    <span className="ml-1.5 rounded bg-[#F0FDF4] px-1.5 py-0.5 text-[10px] font-medium text-[#16A34A]">
                                       Cache
                                     </span>
                                   )}
                                 </td>
-                                <td className="px-3 py-2.5 text-[11px] text-slate-500">
+                                <td className="px-3 py-2.5 text-[11px] text-[#64748B]">
                                   {formatTimestamp(item.created_at)}
                                 </td>
                                 <td className="px-3 py-2.5">
@@ -437,7 +449,7 @@ export function InsightsPage() {
                                         ? `/ask-ai?thread=${encodeURIComponent(item.conversation_id)}`
                                         : `/ask-ai?q=${encodeURIComponent(item.question)}`
                                     }
-                                    className="font-medium text-indigo-600 hover:underline"
+                                    className="font-medium text-[#2563EB] hover:underline"
                                   >
                                     View
                                   </Link>
@@ -449,7 +461,7 @@ export function InsightsPage() {
                       </div>
 
                       {historyMeta && historyMeta.total > HISTORY_PAGE_SIZE && (
-                        <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+                        <div className="mt-3 flex items-center justify-between text-xs text-[#64748B]">
                           <span>
                             Showing {historyMeta.offset + 1}–
                             {Math.min(historyMeta.offset + history.length, historyMeta.total)} of{" "}
@@ -462,7 +474,7 @@ export function InsightsPage() {
                               onClick={() =>
                                 setHistoryOffset(Math.max(0, historyOffset - HISTORY_PAGE_SIZE))
                               }
-                              className="rounded-lg border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 disabled:opacity-40"
+                              className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1 font-medium text-[#0F172A] disabled:opacity-40"
                             >
                               Previous
                             </button>
@@ -470,7 +482,7 @@ export function InsightsPage() {
                               type="button"
                               disabled={!historyMeta.has_more}
                               onClick={() => setHistoryOffset(historyOffset + HISTORY_PAGE_SIZE)}
-                              className="rounded-lg border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 disabled:opacity-40"
+                              className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1 font-medium text-[#0F172A] disabled:opacity-40"
                             >
                               Next
                             </button>
@@ -482,19 +494,19 @@ export function InsightsPage() {
                 </section>
               )}
 
-              <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
+              <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
                 <div className="mb-4 flex items-center justify-between">
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-900">
+                    <h2 className="text-sm font-semibold text-[#0F172A]">
                       Automated AI Insights
                     </h2>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#64748B]">
                       Key anomalies, cohort patterns, and growth drivers.
                     </p>
                   </div>
                   <Link
                     to="/ask-ai"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1D4ED8]"
                   >
                     <SparklesIcon className="h-3.5 w-3.5" />
                     Investigate in Ask AI
@@ -505,19 +517,19 @@ export function InsightsPage() {
                   {bundle.insights.map((ins) => (
                     <div
                       key={ins.id}
-                      className="rounded-xl border border-slate-200 bg-slate-50/50 p-4"
+                      className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 ring-1 ring-indigo-200">
+                        <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-medium text-[#2563EB] ring-1 ring-[#BFDBFE]">
                           {ins.impact}
                         </span>
-                        <span className="text-xs font-semibold text-slate-800 tabular-nums">
+                        <span className="text-xs font-semibold text-[#0F172A] tabular-nums">
                           {ins.metricDelta}
                         </span>
                       </div>
-                      <h3 className="mt-3 text-sm font-semibold text-slate-900">{ins.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{ins.summary}</p>
-                      <div className="mt-3 text-[11px] text-slate-400">
+                      <h3 className="mt-3 text-sm font-semibold text-[#0F172A]">{ins.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">{ins.summary}</p>
+                      <div className="mt-3 text-[11px] text-[#64748B]">
                         Dataset: {ins.dataset}
                       </div>
                     </div>

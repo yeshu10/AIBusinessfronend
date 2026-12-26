@@ -1,10 +1,10 @@
 import type { OrganizationRole } from "../types";
 
 const ROLE_STYLES: Record<OrganizationRole, string> = {
-  Owner: "bg-amber-50 text-amber-800 ring-amber-200",
-  Admin: "bg-indigo-50 text-indigo-700 ring-indigo-200",
-  Analyst: "bg-sky-50 text-sky-700 ring-sky-200",
-  Viewer: "bg-slate-100 text-slate-700 ring-slate-200",
+  Owner: "bg-[#EFF6FF] text-[#172554] ring-[#BFDBFE]",
+  Admin: "bg-[#F0F9FF] text-[#0EA5E9] ring-[#BAE6FD]",
+  Analyst: "bg-[#EFF6FF] text-[#2563EB] ring-[#93C5FD]",
+  Viewer: "bg-[#F1F5F9] text-[#64748B] ring-[#E2E8F0]",
 };
 
 export function RoleBadge({ role }: { role: OrganizationRole }) {

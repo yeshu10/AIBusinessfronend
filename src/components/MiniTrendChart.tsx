@@ -24,9 +24,10 @@ export function MiniTrendChart({
   }
 
   const maxVal = Math.max(...points.map((p) => p.value), 1);
-  const fillClass = accentColor === "emerald" ? "bg-emerald-500" : "bg-indigo-600";
-  const strokeHex = accentColor === "emerald" ? "#10b981" : "#4f46e5";
-  const fillSoftHex = accentColor === "emerald" ? "rgba(16,185,129,0.12)" : "rgba(79,70,229,0.12)";
+  const fillClass = accentColor === "emerald" ? "bg-[#16A34A]" : "bg-[#2563EB]";
+  const strokeHex = accentColor === "emerald" ? "#16A34A" : "#2563EB";
+  const fillSoftHex =
+    accentColor === "emerald" ? "rgba(22,163,74,0.12)" : "rgba(37,99,235,0.12)";
 
   if (variant === "area" && points.length > 1) {
     const width = 440;

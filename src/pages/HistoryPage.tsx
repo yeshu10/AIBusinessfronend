@@ -123,7 +123,7 @@ export function HistoryPage() {
           actions={
             <Link
               to="/ask-ai"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-medium text-white shadow-2xs hover:bg-[#1D4ED8]"
             >
               <SparklesIcon className="h-3.5 w-3.5" />
               New Query
@@ -133,7 +133,7 @@ export function HistoryPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative min-w-[240px] flex-1 max-w-sm">
-            <SearchIcon className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
             <input
               type="search"
               value={search}
@@ -142,7 +142,7 @@ export function HistoryPage() {
                 setSearch(e.target.value);
               }}
               placeholder="Search past conversations..."
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#2563EB] focus:outline-none"
             />
           </div>
 
@@ -154,8 +154,8 @@ export function HistoryPage() {
             }}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
               starredOnly
-                ? "bg-amber-50 text-amber-800 ring-1 ring-amber-300"
-                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                ? "bg-[#FFFBEB] text-[#D97706] ring-1 ring-[#FDE68A]"
+                : "border border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F8FAFC]"
             }`}
           >
             {starredOnly ? "Showing Starred" : "Starred Only"}
@@ -178,7 +178,7 @@ export function HistoryPage() {
             action={
               <Link
                 to="/ask-ai"
-                className="inline-flex rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-indigo-500"
+                className="inline-flex rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1D4ED8]"
               >
                 Open Ask AI
               </Link>
@@ -190,7 +190,7 @@ export function HistoryPage() {
               {threads.map((thread) => (
                 <div
                   key={thread.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]"
                 >
                   <div className="min-w-0 flex-1">
                     {editingId === thread.id ? (
@@ -200,37 +200,37 @@ export function HistoryPage() {
                           value={titleDraft}
                           onChange={(e) => setTitleDraft(e.target.value)}
                           aria-label="Conversation title"
-                          className="min-w-[240px] flex-1 rounded-lg border border-indigo-300 px-3 py-1.5 text-sm text-slate-900 focus:outline-none"
+                          className="min-w-[240px] flex-1 rounded-lg border border-[#2563EB] px-3 py-1.5 text-sm text-[#0F172A] focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => void saveRename(thread.id)}
-                          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                          className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1D4ED8]"
                         >
                           Save
                         </button>
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                          className="rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-medium text-[#64748B] hover:bg-[#F8FAFC]"
                         >
                           Cancel
                         </button>
                       </div>
                     ) : (
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-slate-900">{thread.title}</h3>
+                        <h3 className="text-sm font-semibold text-[#0F172A]">{thread.title}</h3>
                         {thread.last_route && (
-                          <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                          <span className="rounded-md bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-medium text-[#2563EB]">
                             {thread.last_route}
                           </span>
                         )}
                       </div>
                     )}
                     {thread.last_message_preview && (
-                      <p className="mt-1 text-xs text-slate-500">{thread.last_message_preview}</p>
+                      <p className="mt-1 text-xs text-[#64748B]">{thread.last_message_preview}</p>
                     )}
-                    <div className="mt-2 text-[11px] text-slate-400">
+                    <div className="mt-2 text-[11px] text-[#64748B]">
                       {formatTimestamp(thread.updated_at)} &middot; {thread.message_count} messages
                     </div>
                   </div>
@@ -241,8 +241,8 @@ export function HistoryPage() {
                       onClick={() => void toggleStar(thread)}
                       className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
                         thread.starred
-                          ? "border-amber-300 bg-amber-50 text-amber-800"
-                          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                          ? "border-[#FDE68A] bg-[#FFFBEB] text-[#D97706]"
+                          : "border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F8FAFC]"
                       }`}
                     >
                       {thread.starred ? "Starred" : "Star"}
@@ -253,7 +253,7 @@ export function HistoryPage() {
                         setEditingId(thread.id);
                         setTitleDraft(thread.title);
                       }}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                      className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
                     >
                       Rename
                     </button>
@@ -264,21 +264,21 @@ export function HistoryPage() {
                           activeOrgId &&
                           void assistantService.exportConversation(activeOrgId, thread.id, "markdown")
                         }
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                        className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
                       >
                         Export
                       </button>
                     )}
                     <Link
                       to={`/ask-ai?thread=${encodeURIComponent(thread.id)}`}
-                      className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                      className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1D4ED8]"
                     >
                       Open
                     </Link>
                     <button
                       type="button"
                       onClick={() => void deleteThread(thread.id)}
-                      className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                      className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs text-[#64748B] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                     >
                       Delete
                     </button>
@@ -288,7 +288,7 @@ export function HistoryPage() {
             </div>
 
             {meta && meta.total > PAGE_SIZE && (
-              <div className="flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-slate-500">
+              <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-3 text-xs text-[#64748B]">
                 <span>
                   Showing {meta.offset + 1}–{Math.min(meta.offset + threads.length, meta.total)} of{" "}
                   {meta.total} conversations
@@ -298,7 +298,7 @@ export function HistoryPage() {
                     type="button"
                     disabled={offset === 0}
                     onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 disabled:opacity-40"
+                    className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 font-medium text-[#0F172A] disabled:opacity-40"
                   >
                     Previous
                   </button>
@@ -306,7 +306,7 @@ export function HistoryPage() {
                     type="button"
                     disabled={!meta.has_more}
                     onClick={() => setOffset(offset + PAGE_SIZE)}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 disabled:opacity-40"
+                    className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 font-medium text-[#0F172A] disabled:opacity-40"
                   >
                     Next
                   </button>
