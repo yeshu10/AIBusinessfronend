@@ -10,10 +10,23 @@ export interface ApiErrorResponse {
   error: ApiErrorDetail;
 }
 
+export interface PaginationMeta {
+  total: number;
+  limit: number;
+  offset: number;
+  has_more: boolean;
+}
+
 export interface ApiSuccessResponse<T> {
   success: true;
   data: T;
   message?: string | null;
+  meta?: PaginationMeta | null;
+}
+
+export interface PaginatedResult<T> {
+  items: T;
+  meta: PaginationMeta | null;
 }
 
 export interface RequestOptions {

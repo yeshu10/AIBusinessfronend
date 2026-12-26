@@ -37,12 +37,12 @@ export function LoginPage() {
 
   return (
     <AuthLayout
-      title="Sign in to your account"
-      subtitle="Access your organization workspaces and analytics."
+      title="Sign in to your workspace"
+      subtitle="Access your organization analytics and AI business assistant."
     >
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         <div>
-          <label htmlFor="login-email" className="block text-xs font-medium text-slate-300">
+          <label htmlFor="login-email" className="block text-xs font-medium text-slate-700">
             Email Address
           </label>
           <input
@@ -53,18 +53,18 @@ export function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between">
-            <label htmlFor="login-password" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="login-password" className="block text-xs font-medium text-slate-700">
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="text-xs font-medium text-indigo-600 hover:text-indigo-500"
             >
               Forgot password?
             </Link>
@@ -77,22 +77,22 @@ export function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
-            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Signing in..." : "Sign in"}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-slate-400">
+      <p className="mt-5 text-center text-xs text-slate-500">
         Don&apos;t have an account?{" "}
-        <Link to="/register" className="font-medium text-blue-400 hover:text-blue-300">
+        <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500">
           Create an account
         </Link>
       </p>

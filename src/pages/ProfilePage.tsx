@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
-import { RoleBadge } from "../components";
+import { Link, useNavigate } from "react-router-dom";
+import { PageHeader, RoleBadge } from "../components";
 import { useAppError, useAuth } from "../context";
 import { DashboardLayout } from "../layouts";
 import { userService } from "../services";
@@ -79,35 +79,42 @@ export function ProfilePage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-xl font-semibold text-white">User Profile</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Manage your account details, password, and active sessions.
-          </p>
-        </div>
+        <PageHeader
+          title="User Profile"
+          description="Manage your account details, password, and active sessions."
+          mode="live_api"
+          actions={
+            <Link
+              to="/organizations"
+              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Organization Settings
+            </Link>
+          }
+        />
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
-            <h2 className="text-base font-semibold text-white">Account Information</h2>
+          <section className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <h2 className="text-sm font-semibold text-slate-900">Account Information</h2>
             <form onSubmit={(e) => void handleUpdateProfile(e)} className="mt-4 space-y-4">
               {profileMessage && (
-                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
                   {profileMessage}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-medium text-slate-400">Email</label>
+                <label className="block text-xs font-medium text-slate-500">Email</label>
                 <input
                   type="email"
                   disabled
                   value={user?.email ?? ""}
-                  className="mt-1.5 w-full cursor-not-allowed rounded-lg border border-slate-800 bg-slate-950/50 px-3.5 py-2 text-sm text-slate-400"
+                  className="mt-1.5 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-500"
                 />
               </div>
 
               <div>
-                <label htmlFor="profile-name" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="profile-name" className="block text-xs font-medium text-slate-700">
                   Full Name
                 </label>
                 <input
@@ -117,7 +124,7 @@ export function ProfilePage() {
                   minLength={2}
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
 
@@ -130,24 +137,24 @@ export function ProfilePage() {
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-60"
+                className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
               >
                 {savingProfile ? "Saving..." : "Save Profile"}
               </button>
             </form>
           </section>
 
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
-            <h2 className="text-base font-semibold text-white">Change Password</h2>
+          <section className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <h2 className="text-sm font-semibold text-slate-900">Change Password</h2>
             <form onSubmit={(e) => void handleChangePassword(e)} className="mt-4 space-y-4">
               {passwordMessage && (
-                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
                   {passwordMessage}
                 </div>
               )}
 
               <div>
-                <label htmlFor="current-pw" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="current-pw" className="block text-xs font-medium text-slate-700">
                   Current Password
                 </label>
                 <input
@@ -156,12 +163,12 @@ export function ProfilePage() {
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="new-pw" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="new-pw" className="block text-xs font-medium text-slate-700">
                   New Password (min 8 chars)
                 </label>
                 <input
@@ -172,14 +179,14 @@ export function ProfilePage() {
                   maxLength={72}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingPassword}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-60"
+                className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
               >
                 {savingPassword ? "Updating..." : "Update Password"}
               </button>
@@ -187,11 +194,13 @@ export function ProfilePage() {
           </section>
         </div>
 
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
+        <section className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-white">Organization Memberships &amp; Sessions</h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <h2 className="text-sm font-semibold text-slate-900">
+                Organization Memberships &amp; Sessions
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
                 Organizations you belong to and session revocation controls.
               </p>
             </div>
@@ -199,14 +208,14 @@ export function ProfilePage() {
               <button
                 type="button"
                 onClick={() => void handleLogout()}
-                className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Logout Current Session
               </button>
               <button
                 type="button"
                 onClick={() => void handleLogoutAll()}
-                className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-200 hover:bg-rose-500/20"
+                className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100"
               >
                 Revoke All Sessions
               </button>
@@ -218,17 +227,17 @@ export function ProfilePage() {
               user.memberships.map((m) => (
                 <div
                   key={m.organization_id}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"
+                  className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/40 px-4 py-3"
                 >
                   <div>
-                    <div className="text-sm font-medium text-white">{m.organization_name}</div>
-                    <div className="text-xs text-slate-400">{m.organization_slug}</div>
+                    <div className="text-sm font-medium text-slate-900">{m.organization_name}</div>
+                    <div className="text-xs text-slate-500">{m.organization_slug}</div>
                   </div>
                   <RoleBadge role={m.role} />
                 </div>
               ))
             ) : (
-              <div className="text-sm text-slate-400">No organization memberships yet.</div>
+              <div className="text-sm text-slate-500">No organization memberships yet.</div>
             )}
           </div>
         </section>

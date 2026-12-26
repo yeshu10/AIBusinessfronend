@@ -53,4 +53,16 @@ export const organizationService = {
       `/organizations/${orgId}/members/${memberUserId}`,
     );
   },
+
+  checkAnalyticsAccess(orgId: string): Promise<{ organization_id: string; role: string }> {
+    return apiClient.get<{ organization_id: string; role: string }>(
+      `/organizations/${orgId}/analytics-access`,
+    );
+  },
+
+  checkDataUploadAccess(orgId: string): Promise<{ organization_id: string; role: string }> {
+    return apiClient.post<{ organization_id: string; role: string }>(
+      `/organizations/${orgId}/data-upload-check`,
+    );
+  },
 };

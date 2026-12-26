@@ -49,29 +49,29 @@ export function ForgotPasswordPage() {
       subtitle="Password recovery requires configured email delivery."
     >
       {emailEnabled === null ? (
-        <div className="py-4 text-center text-sm text-slate-400">
+        <div className="py-4 text-center text-sm text-slate-500">
           Checking email infrastructure status...
         </div>
       ) : !emailEnabled ? (
         <div className="space-y-4">
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
-            Email delivery is not configured on this server (`EMAIL_ENABLED=false`). Password reset
-            links cannot be sent until SMTP credentials are configured.
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            Email delivery is not configured on this server (<code>EMAIL_ENABLED=false</code>).
+            Password reset links cannot be sent until SMTP credentials are configured.
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             If you already know your current password, you can sign in and update your password from
-            the Profile page.
+            the User Profile page.
           </p>
         </div>
       ) : (
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           {submittedMessage && (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-200">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
               {submittedMessage}
             </div>
           )}
           <div>
-            <label htmlFor="forgot-email" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="forgot-email" className="block text-xs font-medium text-slate-700">
               Email Address
             </label>
             <input
@@ -81,22 +81,22 @@ export function ForgotPasswordPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-60"
+            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-60"
           >
             {submitting ? "Sending..." : "Send reset link"}
           </button>
         </form>
       )}
 
-      <p className="mt-5 text-center text-xs text-slate-400">
+      <p className="mt-5 text-center text-xs text-slate-500">
         Remembered your password?{" "}
-        <Link to="/login" className="font-medium text-blue-400 hover:text-blue-300">
+        <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
           Back to sign in
         </Link>
       </p>
